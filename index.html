@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kit CopaLão Portátil por R$ 297. Sua parede vira telão e sua sala vira arquibancada para viver a Copa com mais emoção.">
+  <title>Kit CopaLão Portátil | Sua parede vira telão</title>
+  <style>
+    :root {
+      --black: #050505;
+      --black-2: #0c0c0a;
+      --panel: rgba(255, 255, 255, .07);
+      --panel-strong: rgba(0, 0, 0, .78);
+      --line: rgba(255, 255, 255, .16);
+      --white: #fff9e8;
+      --muted: #d8cfb9;
+      --yellow: #ffd400;
+      --yellow-2: #edb900;
+      --green: #18d45b;
+      --blue: #0aa8ff;
+      --danger: #ff4d2e;
+      --radius: 28px;
+      --shadow: 0 28px 90px rgba(0, 0, 0, .48);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(0, 140, 54, .22), transparent 34rem),
+        radial-gradient(circle at 88% 5%, rgba(255, 212, 0, .15), transparent 30rem),
+        linear-gradient(180deg, #030303 0%, #0b0905 52%, #030303 100%);
+      color: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .section { padding: 84px 0; }
+    .section-tight { padding: 58px 0; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgba(3, 3, 3, .84);
+      backdrop-filter: blur(18px);
+    }
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: -.04em;
+    }
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff36b, var(--yellow));
+      color: #080800;
+      box-shadow: 0 0 32px rgba(255, 212, 0, .32);
+    }
+    .logo strong { color: var(--yellow); }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: .93rem; font-weight: 780; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 17px;
+      border-radius: 999px;
+      color: #080800;
+      background: linear-gradient(180deg, #fff36b, var(--yellow-2));
+      font-weight: 950;
+      box-shadow: 0 14px 40px rgba(255, 212, 0, .24);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      border: 1px solid rgba(255, 212, 0, .58);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: var(--yellow);
+      background: rgba(255, 212, 0, .08);
+      font-size: .78rem;
+      font-weight: 950;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .badge:before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 18px var(--danger);
+    }
+
+    .hero { padding: 42px 0 28px; overflow: hidden; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .88fr 1.12fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      margin: 20px 0 18px;
+      font-family: "Arial Black", Impact, system-ui, sans-serif;
+      font-size: clamp(3rem, 8vw, 6.25rem);
+      line-height: .9;
+      letter-spacing: -.08em;
+      text-transform: uppercase;
+    }
+    .yellow { color: var(--yellow); text-shadow: 0 0 30px rgba(255, 212, 0, .18); }
+    .lead {
+      margin: 0 0 18px;
+      max-width: 650px;
+      color: #fff8e7;
+      font-size: clamp(1.12rem, 2vw, 1.42rem);
+      font-weight: 760;
+    }
+    .sublead {
+      margin: 0 0 24px;
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .hero-media {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: var(--shadow);
+    }
+    .hero-media img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .hero-media:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.36), transparent 48%), linear-gradient(0deg, rgba(0,0,0,.46), transparent 42%);
+      pointer-events: none;
+    }
+
+    .offer-box {
+      width: min(100%, 450px);
+      border: 1px solid rgba(24, 212, 91, .62);
+      border-radius: 26px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(4, 32, 12, .92), rgba(0,0,0,.78));
+      box-shadow: 0 0 42px rgba(24, 212, 91, .16), inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .price-label {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 4px 0 14px;
+      color: var(--yellow);
+      font-family: "Arial Black", Impact, sans-serif;
+      line-height: .9;
+      text-shadow: 0 0 28px rgba(255, 212, 0, .28);
+    }
+    .price small { font-size: clamp(1.3rem, 2vw, 2.1rem); }
+    .price strong { font-size: clamp(4rem, 8vw, 6rem); letter-spacing: -.07em; }
+    .price span { font-size: clamp(2rem, 3vw, 3.1rem); }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 64px;
+      border-radius: 18px;
+      color: #080800;
+      background: linear-gradient(180deg, #fff36b 0%, var(--yellow) 58%, #e9b200 100%);
+      box-shadow: 0 18px 50px rgba(255, 212, 0, .25), inset 0 1px 0 rgba(255,255,255,.55);
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      letter-spacing: -.025em;
+      text-align: center;
+      text-transform: uppercase;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .cta:hover { transform: translateY(-2px); filter: saturate(1.15); }
+    .microcopy { margin: 12px 0 0; color: #eee5cf; font-size: .9rem; }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+      max-width: 690px;
+    }
+    .proof-row span {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      background: rgba(255,255,255,.055);
+      color: #fff8e6;
+      font-size: .93rem;
+      font-weight: 850;
+    }
+
+    .trust-strip { padding: 22px 0 0; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 14px;
+      background: rgba(255,255,255,.045);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 72px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.28);
+      color: #fff;
+      font-weight: 900;
+    }
+    .trust-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 212, 0, .72);
+      color: var(--yellow);
+      flex: 0 0 auto;
+    }
+
+    .section-title {
+      margin: 0 0 16px;
+      font-family: "Arial Black", Impact, system-ui, sans-serif;
+      font-size: clamp(2.35rem, 6vw, 5rem);
+      line-height: .95;
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+    }
+    .section-lead {
+      max-width: 780px;
+      margin: 0 0 34px;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.7vw, 1.25rem);
+      font-weight: 650;
+    }
+
+    .image-led {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .image-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #111;
+      box-shadow: var(--shadow);
+    }
+    .image-card img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .image-card.wide img { aspect-ratio: 16 / 11; }
+    .image-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 12px 36px rgba(0,0,0,.34);
+    }
+    .image-caption b { color: var(--yellow); }
+
+    .conversion-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .conversion-list li {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(255,255,255,.05);
+      color: #fff5dc;
+      font-weight: 780;
+    }
+    .conversion-list i {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #031006;
+      flex: 0 0 auto;
+      font-style: normal;
+      font-weight: 950;
+      box-shadow: 0 0 22px rgba(24, 212, 91, .25);
+    }
+    .conversion-list .no i { background: transparent; border: 1px solid rgba(255,255,255,.28); color: #fff; box-shadow: none; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .gallery-grid .image-card img { aspect-ratio: 4 / 5; }
+    .gallery-grid .image-caption { font-size: .92rem; }
+
+    .offer-section {
+      border: 1px solid rgba(255, 212, 0, .28);
+      border-radius: 34px;
+      padding: clamp(22px, 5vw, 46px);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(255, 212, 0, .16), transparent 24rem),
+        radial-gradient(circle at 86% 20%, rgba(24, 212, 91, .14), transparent 22rem),
+        linear-gradient(135deg, rgba(22, 17, 6, .95), rgba(0,0,0,.92));
+      box-shadow: var(--shadow);
+    }
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1fr .92fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .offer-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .offer-features span {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: rgba(255,255,255,.05);
+      color: #fff8e4;
+      font-weight: 850;
+    }
+    .final-offer {
+      border: 1px solid rgba(24, 212, 91, .62);
+      border-radius: 26px;
+      padding: 20px;
+      background: rgba(0,0,0,.64);
+      box-shadow: 0 0 46px rgba(24, 212, 91, .16);
+    }
+    .stock {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 0;
+      color: var(--yellow);
+      font-weight: 950;
+    }
+    .stock:before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 18px var(--danger);
+    }
+
+    .faq {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    details {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: rgba(255,255,255,.05);
+    }
+    summary { cursor: pointer; color: #fff; font-weight: 950; }
+    details p { margin: 12px 0 0; color: var(--muted); }
+
+    .footer {
+      padding: 40px 0 108px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .footer strong { color: #fff; }
+
+    .sticky-buy {
+      display: none;
+      position: fixed;
+      z-index: 50;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      border: 1px solid rgba(255, 212, 0, .36);
+      border-radius: 20px;
+      padding: 10px;
+      background: rgba(0,0,0,.88);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 58px rgba(0,0,0,.5);
+    }
+    .sticky-inner { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10px; align-items: center; }
+    .sticky-price { color: var(--yellow); font-family: "Arial Black", Impact, sans-serif; font-size: 1.45rem; line-height: 1; }
+    .sticky-price small { display: block; color: var(--muted); font: 800 .68rem Inter, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+    .sticky-buy .cta { min-height: 48px; border-radius: 14px; font-size: .92rem; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .image-led, .offer-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(var(--max), calc(100% - 24px)); }
+      .section { padding: 64px 0; }
+      .nav-inner { min-height: 62px; }
+      .logo span:last-child { display: none; }
+      .nav-cta { min-height: 40px; padding: 0 12px; font-size: .82rem; }
+      .hero { padding-top: 30px; }
+      h1 { font-size: clamp(3rem, 16vw, 4.4rem); }
+      .proof-row, .gallery-grid, .offer-features, .faq { grid-template-columns: 1fr; }
+      .hero-media, .image-card, .offer-section { border-radius: 22px; }
+      .hero-media img, .image-card img { aspect-ratio: 4 / 5; }
+      .trust-item { justify-content: flex-start; padding: 0 12px; }
+      .sticky-buy { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#inicio" aria-label="Kit CopaLão Portátil">
+        <span class="logo-mark">CL</span>
+        <span>Kit <strong>CopaLão</strong> Portátil</span>
+      </a>
+      <nav class="nav-links" aria-label="Seções">
+        <a href="#prova">Prova visual</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#oferta">Oferta</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="nav-cta" href="https://pay.kaiross.com.br/KfeWcUDkCtbG">Comprar por R$ 297</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">Lote de Pré-Copa · Estoque limitado</span>
+          <h1>Sua parede vira <span class="yellow">telão</span>. Sua sala vira <span class="yellow">arquibancada</span>.</h1>
+          <p class="lead">Leve para casa a experiência que transforma cada jogo em lembrança.</p>
+          <p class="sublead">O CopaLão foi feito para quem ama reunir a galera, torcer junto e transformar jogo em evento, sem depender de uma TV pequena.</p>
+
+          <div class="offer-box" id="comprar">
+            <span class="price-label">Oferta do lote atual</span>
+            <div class="price"><small>R$</small><strong>297</strong><span>,00</span></div>
+            <a class="cta" href="https://pay.kaiross.com.br/KfeWcUDkCtbG">Garantir meu kit agora -></a>
+            <p class="microcopy">Compra segura · Entrega em todo o Brasil · 7 dias de garantia</p>
+          </div>
+
+          <div class="proof-row" aria-label="Principais argumentos de venda">
+            <span>Compatível com entrada 1080p</span>
+            <span>Controle remoto incluso</span>
+            <span>Ideal para ambientes escuros</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="assets/offer-main.png" alt="Kit CopaLão com preço de R$ 297 e chamada para transformar parede em telão" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Garantias da oferta">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">🔒</span><span>Compra 100% segura</span></div>
+        <div class="trust-item"><span class="trust-icon">🚚</span><span>Entrega em todo o Brasil</span></div>
+        <div class="trust-item"><span class="trust-icon">✓</span><span>7 dias de garantia</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="prova">
+      <div class="container image-led">
+        <div class="image-card">
+          <img src="assets/hero-memory.png" alt="Pessoas assistindo jogo com projetor CopaLão e mensagem A Copa passa, a memória fica">
+          <div class="image-caption">A promessa principal: <b>a Copa passa, a memória fica.</b></div>
+        </div>
+        <div>
+          <span class="badge">Feito para jogo grande</span>
+          <h2 class="section-title">Não compre só um projetor. Garanta o <span class="yellow">momento</span>.</h2>
+          <p class="section-lead">Quando a bola rola, todo mundo quer ver melhor, torcer junto e sentir que está dentro do jogo. O CopaLão transforma esse clima em experiência.</p>
+          <ul class="conversion-list">
+            <li><i>✓</i><span>Parede clara vira telão para assistir com mais impacto.</span></li>
+            <li><i>✓</i><span>Ideal para reunir família, amigos e transformar jogo em evento.</span></li>
+            <li><i>✓</i><span>Compra segura, entrega em todo o Brasil e 7 dias de garantia.</span></li>
+            <li><i>✓</i><span>Oferta direta para garantir seu kit antes do lote acabar.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="beneficios">
+      <div class="container">
+        <span class="badge">Benefícios do CopaLão</span>
+        <h2 class="section-title">O jogo fica maior. A <span class="yellow">resenha também</span>.</h2>
+        <p class="section-lead">Mais tela, mais gente reunida e mais emoção para viver a Copa em casa como se fosse arquibancada.</p>
+
+        <div class="gallery-grid">
+          <article class="image-card">
+            <img src="assets/hero-stand.png" alt="Projetor em sala transformando a casa em arquibancada">
+            <div class="image-caption">Sua casa vira <b>arquibancada</b></div>
+          </article>
+          <article class="image-card">
+            <img src="assets/product-room.png" alt="Projetor CopaLão sobre mesa com jogo projetado na parede">
+            <div class="image-caption">Parede clara vira <b>tela grande</b></div>
+          </article>
+          <article class="image-card">
+            <img src="assets/product-close.png" alt="Projetor CopaLão em destaque com lente colorida">
+            <div class="image-caption">Produto em destaque, desejo <b>visual</b></div>
+          </article>
+          <article class="image-card">
+            <img src="assets/party-offer.png" alt="Grupo assistindo futebol em telão com oferta do CopaLão">
+            <div class="image-caption">Perfeito para <b>casa cheia</b></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container image-led">
+        <div>
+          <span class="badge">Antes e depois</span>
+          <h2 class="section-title">Não veja a Copa de <span class="yellow">qualquer jeito</span>.</h2>
+          <p class="section-lead">TV pequena deixa o jogo distante. Com o CopaLão, a parede clara vira tela grande e todo mundo entra no clima da partida.</p>
+          <ul class="conversion-list">
+            <li class="no"><i>x</i><span>Antes: tela pequena, imagem fraca e cada um por si.</span></li>
+            <li><i>✓</i><span>Depois: tela grande, ambiente de torcida e todo mundo junto.</span></li>
+            <li><i>✓</i><span>O produto deixa de ser eletrônico e vira experiência social.</span></li>
+          </ul>
+        </div>
+        <div class="image-card">
+          <img src="assets/comparison-offer.png" alt="Comparação antes e depois mostrando jogo comum versus experiência com CopaLão">
+          <div class="image-caption">Comparação visual: <b>rotina vs. experiência</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container image-led">
+        <div class="image-card">
+          <img src="assets/product-studio.png" alt="Projetor CopaLão em imagem de produto premium">
+          <div class="image-caption">Imagem limpa para reforçar <b>valor percebido</b></div>
+        </div>
+        <div>
+          <span class="badge">Por que comprar agora</span>
+          <h2 class="section-title">O lote de Pré-Copa é para quem quer se <span class="yellow">preparar antes</span>.</h2>
+          <p class="section-lead">Não espere o jogo começar para perceber que a tela ficou pequena. Garanta o kit e deixe a casa pronta para receber a galera.</p>
+          <ul class="conversion-list">
+            <li><i>✓</i><span>Preço claro: R$ 297,00 no lote atual.</span></li>
+            <li><i>✓</i><span>Compra simples para garantir a experiência antes dos jogos.</span></li>
+            <li><i>✓</i><span>Mensagem honesta: melhor uso em ambiente escuro e parede clara.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="oferta">
+      <div class="container offer-section">
+        <div class="offer-grid">
+          <div>
+            <span class="badge">Oferta final</span>
+            <h2 class="section-title">Garanta seu <span class="yellow">CopaLão</span> antes do lote acabar.</h2>
+            <p class="section-lead">Compre agora e deixe sua casa pronta para o próximo jogo com tela grande, torcida reunida e clima de Copa.</p>
+            <div class="offer-features">
+              <span>Kit CopaLão Portátil</span>
+              <span>Controle remoto incluso</span>
+              <span>Compatível com entrada 1080p</span>
+              <span>7 dias de garantia</span>
+            </div>
+          </div>
+
+          <div class="final-offer">
+            <span class="price-label">Lote de Pré-Copa</span>
+            <div class="price"><small>R$</small><strong>297</strong><span>,00</span></div>
+            <a class="cta" href="https://pay.kaiross.com.br/KfeWcUDkCtbG">Quero meu CopaLão -></a>
+            <p class="microcopy">Compra segura · Entrega em todo o Brasil · 7 dias de garantia</p>
+            <p class="stock">Estoque limitado no lote atual</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="faq">
+      <div class="container">
+        <span class="badge">Dúvidas que travam a compra</span>
+        <h2 class="section-title">Respostas rápidas para <span class="yellow">comprar sem dúvida</span>.</h2>
+        <div class="faq">
+          <details open>
+            <summary>Funciona melhor em qual ambiente?</summary>
+            <p>O produto foi pensado para entregar melhor experiência em ambientes escuros e com parede clara.</p>
+          </details>
+          <details>
+            <summary>O que vem no kit?</summary>
+            <p>A página destaca o Kit CopaLão Portátil, controle remoto, compatibilidade com entrada 1080p, entrega e garantia.</p>
+          </details>
+          <details>
+            <summary>As imagens mostram o uso real do produto?</summary>
+            <p>As imagens demonstram a proposta de uso: projetor em ambiente escuro, parede clara, jogos em tela grande e momentos com família e amigos.</p>
+          </details>
+          <details>
+            <summary>Tem garantia?</summary>
+            <p>Sim. A oferta comunica 7 dias de garantia, compra segura e entrega em todo o Brasil.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Kit CopaLão Portátil</strong><br>Sua parede vira telão. Sua sala vira arquibancada.</p>
+    </div>
+  </footer>
+
+  <div class="sticky-buy" aria-label="Comprar Kit CopaLão">
+    <div class="sticky-inner">
+      <div class="sticky-price"><small>Lote atual</small>R$ 297</div>
+      <a class="cta" href="https://pay.kaiross.com.br/KfeWcUDkCtbG">Garantir agora</a>
+    </div>
+  </div>
+</body>
+</html>
